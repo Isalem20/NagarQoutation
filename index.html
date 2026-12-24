@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عروض أسعار معرض النجار</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f5597">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>@page{size:A4}</style>
+<meta name="claude:search" content="برنامج عرض سعر بالعربي لمعرض ديكور على الموبايل. تسجيل أصناف وعملاء بأكواد ثابتة، حساب المتر المربع والمتر الطولي والقطعة وضريبة القيمة المضافة، وإخراج PDF.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f2;--card:#fff;--ink:#1c2530;--line:#c9ced6;--ac:#2f5597;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14181e;--card:#1e242d;--ink:#e8ebf0;--line:#3a4452;--ac:#8fb0e8;--on:#10141a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#14181e;--card:#1e242d;--ink:#e8ebf0;--line:#3a4452;--ac:#8fb0e8;--on:#10141a;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif;padding-bottom:88px}
+header{background:linear-gradient(135deg,#1f3d73,#3d6cc0);color:#fff;text-align:center;padding:14px;border-radius:0 0 20px 20px}
+h1{font-size:21px;margin:0}
+header small{opacity:.85}
+h2{font-size:16px;margin:0 0 8px;color:var(--ac)}
+main{max-width:560px;margin:auto;padding:12px}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -3px 12px #0002}
+nav button{flex:1;border:0;background:none;padding:4px 0;font-size:12px;line-height:1.5;border-radius:12px}
+nav button i{display:block;font-style:normal;font-size:20px}
+nav button.on{background:var(--ac);color:var(--on);font-weight:700}
+section{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px #0000001a}
+label{display:block;font-size:13px;margin-top:8px}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac)}
+button{cursor:pointer}
+button:disabled{opacity:.45}
+#addc,#addi{margin-top:8px;border:1px dashed var(--ac);color:var(--ac);font-weight:700}
+.p{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700;margin-top:10px}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.li{display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.li span{flex:1}
+.li button{width:auto;padding:4px 10px}
+input[type=checkbox]{width:auto}
+#tot{background:var(--bg);border-radius:10px;padding:10px;text-align:center;margin-top:10px}
+#msg{position:fixed;z-index:6;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px));margin:0;padding:10px;border-radius:10px;background:var(--ink);color:var(--card);text-align:center;pointer-events:none}
+#msg:empty{display:none}
+#pdfbox{position:fixed;top:0;left:-10000px}
+.sheet{width:794px;min-height:1123px;padding:32px;background:#fff;color:#000;font:14px/1.5 Cairo,Tahoma,sans-serif;direction:rtl}
+.band{display:flex;justify-content:space-between;background:#d9d9d9;padding:14px 20px}
+.band b{font-size:30px}
+.band div{text-align:center}
+.info{display:flex;justify-content:space-between;margin:20px 0;line-height:2.4}
+.info>div{width:47%}
+.blue{background:#b4c6e7;text-align:center;font-weight:700}
+.info .blue{margin-bottom:8px}
+.cap{border:2px solid #000;text-align:center;font-weight:700;font-size:18px;margin-bottom:-1px}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet td,.sheet th{border:1px solid #000;padding:2px 6px;text-align:center;height:27px}
+</style>
+</head>
+<body>
+<header><h1>معرض النجار للديكور</h1><small>عروض الأسعار</small></header>
+<nav><button data-t="q" class=on><i>📝</i>عرض جديد</button><button data-t="h"><i>🗂️</i>القديمة</button><button data-t="i"><i>📦</i>الأصناف</button><button data-t="c"><i>👥</i>العملاء</button><button data-t="s"><i>⚙️</i>إعدادات</button></nav>
+<main>
+<p id="msg" role="status"></p>
+
+<div id="t-q">
+<section><h2 id="qno"></h2>
+<label>العميل<select id="cust"></select></label>
+<button id="addc">＋ عميل جديد</button>
+<label>ملاحظة أعلى العرض<input id="head"></label></section>
+<section><h2>إضافة صنف للعرض</h2>
+<select id="item"></select>
+<button id="addi">＋ صنف جديد</button>
+<label>الوحدة<select id="u"><option value="m2">متر مربع</option><option value="m">متر طولي</option><option value="pc">قطعة</option></select></label>
+<div class="row"><label id="lL">الطول (م)<input id="L" inputmode="decimal"></label><label id="lW">العرض (م)<input id="W" inputmode="decimal"></label><label id="lN">العدد<input id="N" inputmode="decimal" value="1"></label></div>
+<label>السعر<input id="pr" inputmode="decimal"></label>
+<button class="p" id="add">أضف للعرض</button>
+<div id="lines"></div></section>
+<section>
+<label><input type="checkbox" id="vat"> أضف ضريبة القيمة المضافة</label>
+<label>نسبة الضريبة %<input id="rate" inputmode="decimal"></label>
+<h2 id="tot"></h2>
+<label>ملاحظات إضافية (كل ملاحظة في سطر)<textarea id="extra" rows="3"></textarea></label>
+<button class="p" id="spdf">مشاركة PDF (واتساب أو أي برنامج)</button>
+<button class="p" id="simg">مشاركة صورة</button>
+<button id="pdf" style="margin-top:8px">حفظ PDF على الموبايل</button>
+<button id="new" style="margin-top:8px">ابدأ عرض جديد</button></section>
+</div>
+
+<div id="t-h" hidden><section><h2>العروض القديمة</h2><div id="hlist"></div></section></div>
+
+<div id="t-i" hidden><section><h2 id="ih">صنف جديد</h2>
+<div id="iform"><label>اسم الصنف<input id="iname"></label>
+<label>الوحدة<select id="iunit"><option value="m2">متر مربع</option><option value="m">متر طولي</option><option value="pc">قطعة</option></select></label>
+<label>سعر الوحدة<input id="iprice" inputmode="decimal"></label>
+<button class="p" id="isave">حفظ الصنف</button></div><div id="ilist"></div></section></div>
+
+<div id="t-c" hidden><section><h2 id="ch">عميل جديد</h2>
+<div id="cform"><label>الاسم<input id="cname"></label>
+<label>رقم الهاتف<input id="cphone" type="tel"></label>
+<label>العنوان<input id="caddr"></label>
+<button class="p" id="csave">حفظ العميل</button></div><div id="clist"></div></section></div>
+
+<div id="t-s" hidden><section><h2>بيانات المعرض</h2>
+<label>الاسم<input id="sname"></label>
+<label>العنوان<input id="saddr"></label>
+<label>الهاتف<input id="sphone"></label></section>
+<section><h2>نسخة احتياطية</h2>
+<p>البيانات محفوظة على هذا الجهاز فقط. احفظ نسخة كل فترة.</p>
+<button id="bk">حفظ نسخة احتياطية</button>
+<label>استرجاع نسخة<input type="file" id="rs" accept=".json"></label></section></div>
+</main>
+<div id="pdfbox"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='najjar-quote-v1';
+let S={shop:{name:'معرض النجار للديكور',addr:'التروللي متفرع من شارع 6 أكتوبر - المطرية',phone:'+20 11 16483278'},items:[],custs:[],ni:1,nc:1,nq:1,vat:false,rate:14,lines:[],cust:'',head:'',extra:''};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+let ready=null;
+const qdate=()=>new Date(S.qd||Date.now());
+const qcode=()=>{const d=qdate(),z=n=>String(n).padStart(2,'0');return (S.cust||'C000')+'-'+z(d.getDate())+z(d.getMonth()+1)+String(d.getFullYear()).slice(2)+'-'+S.nq};
+const save=keep=>{if(!keep)S.sent=false;ready=null;schedule();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){say('تعذر الحفظ على الجهاز')}};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const say=t=>{$('msg').textContent=t};
+const num=v=>parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.'))||0;
+const money=n=>n.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+const UNIT={m2:'م²',m:'متر',pc:'قطعة'};
+const sum=()=>{const s=S.lines.reduce((a,l)=>a+l.total,0),v=S.vat?s*S.rate/100:0;return{s,v,t:s+v}};
+let ei=null,ec=null,armed='';
+
+function render(){
+ $('qno').textContent='عرض سعر '+qcode();
+ const keep=$('item').value;
+ $('item').innerHTML='<option value="">اختر الصنف</option>'+S.items.map(i=>`<option value="${esc(i.code)}">${esc(i.code)} | ${esc(i.name)}</option>`).join('');
+ $('item').value=keep;
+ $('cust').innerHTML='<option value="">اختر العميل</option>'+S.custs.map(c=>`<option value="${esc(c.code)}">${esc(c.code)} | ${esc(c.name)}</option>`).join('');
+ $('cust').value=S.cust;
+ $('lines').innerHTML=S.lines.map((l,n)=>`<div class="li"><span>${esc(l.name)}<br><small>${esc(l.size)} ${money(l.qty)} ${UNIT[l.unit]} × ${money(l.price)} = ${money(l.total)}</small></span><button data-x="${n}">حذف</button></div>`).join('');
+ const t=sum();
+ $('tot').textContent='الإجمالي: '+money(t.t)+' ج.م'+(S.vat?' (منها ضريبة '+money(t.v)+')':'');
+ const list=(arr,k,sub)=>arr.map(o=>`<div class="li"><span>${esc(o.code)} | ${esc(o.name)}<br><small>${esc(sub(o))}</small></span><button data-e="${k}" data-c="${esc(o.code)}">تعديل</button><button data-d="${k}" data-c="${esc(o.code)}">${armed==o.code?'تأكيد الحذف':'حذف'}</button></div>`).join('');
+ $('hlist').innerHTML=(S.hist||[]).slice().reverse().map(q=>`<div class="li"><span>${esc(q.c.name)}<br><small>${esc(q.code)} | ${new Date(q.qd).toLocaleDateString('en-GB')} | ${money(q.total)} ج.م</small></span><button data-o="${q.nq}">${armed=='o'+q.nq?'تأكيد الفتح':'فتح'}</button><button data-r="${q.nq}">${armed=='r'+q.nq?'تأكيد الحذف':'حذف'}</button></div>`).join('')||'<p>لسه مفيش عروض محفوظة.</p>';
+ $('ilist').innerHTML=list(S.items,'items',i=>UNIT[i.unit]+'، '+money(i.price)+' ج.م');
+ $('clist').innerHTML=list(S.custs,'custs',c=>c.phone+' '+c.addr);
+}
+function fields(){
+ const i=S.items.find(x=>x.code==$('item').value),u=i?i.unit:$('u').value;
+ $('u').value=u;
+ dims();
+ $('pr').value=i?i.price:'';
+}
+$('item').onchange=fields;
+const dims=()=>{const u=$('u').value;$('lL').hidden=u=='pc';$('lW').hidden=u!='m2'};
+$('u').onchange=dims;
+$('add').onclick=()=>{
+ const i=S.items.find(x=>x.code==$('item').value);
+ if(!i)return say('اختر صنف. لو القائمة فاضية سجل الأصناف من تبويب «الأصناف».');
+ const L=num($('L').value),W=num($('W').value),N=num($('N').value),price=num($('pr').value);
+ let qty=N,size='';
+ const unit=$('u').value;
+ if(unit=='m2'){qty=L*W*N;size=`(${L}×${W}×${N})`}
+ if(unit=='m'){qty=L*N;size=`(${L}×${N})`}
+ qty=Math.round(qty*100)/100;
+ if(!(qty>0))return say('اكتب المقاس والعدد');
+ S.lines.push({code:i.code,name:i.name,unit,size,qty,price,total:Math.round(qty*price*100)/100});
+ $('L').value=$('W').value='';$('N').value=1;say('تمت الإضافة');save();render();
+};
+$('cust').onchange=e=>{S.cust=e.target.value;S.qd=0;save();render()};
+for(const k of['head','extra','rate']){$(k).value=S[k];$(k).oninput=e=>{S[k]=k=='rate'?num(e.target.value):e.target.value;save();if(k=='rate')render()}}
+$('vat').checked=S.vat;$('vat').onchange=e=>{S.vat=e.target.checked;save();render()};
+for(const k of['name','addr','phone']){$('s'+k).value=S.shop[k];$('s'+k).oninput=e=>{S.shop[k]=e.target.value;save()}}
+$('isave').onclick=()=>{
+ const name=$('iname').value.trim();if(!name)return say('اكتب اسم الصنف');
+ const o={name,unit:$('iunit').value,price:num($('iprice').value)};
+ if(ei)Object.assign(S.items.find(x=>x.code==ei),o);
+ else S.items.push({code:'P'+String(S.ni++).padStart(3,'0'),...o});
+ const picked=ei?null:S.items.at(-1).code,inline=$('iform').closest('#t-q');
+ $('ih').after($('iform'));
+ ei=null;$('iname').value=$('iprice').value='';$('ih').textContent='صنف جديد';say('تم حفظ الصنف');save();render();if(inline&&picked)$('item').value=picked;fields();
+};
+$('csave').onclick=()=>{
+ const name=$('cname').value.trim();if(!name)return say('اكتب اسم العميل');
+ const o={name,phone:$('cphone').value,addr:$('caddr').value};
+ if(ec)Object.assign(S.custs.find(x=>x.code==ec),o);
+ else{const code='C'+String(S.nc++).padStart(3,'0');S.custs.push({code,...o});S.cust=code;S.qd=0}
+ $('ch').after($('cform'));
+ ec=null;$('cname').value=$('cphone').value=$('caddr').value='';$('ch').textContent='عميل جديد';say('تم حفظ العميل');save();render();
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.t){$('ih').after($('iform'));$('ch').after($('cform'));for(const t of'qhics')$('t-'+t).hidden=t!=d.t;say('')}
+ if(d.o){const q=S.hist.find(x=>x.nq==d.o);
+  if(S.lines.length&&!S.sent&&armed!='o'+d.o){armed='o'+d.o;say('العرض الحالي لسه ما اتحفظش. دوس تأكيد لو مش محتاجه.')}
+  else{armed='';if(!S.custs.some(x=>x.code==q.cust))S.custs.push({...q.c});
+   for(const k of['nq','qd','cust','vat','rate','head','extra'])S[k]=q[k];S.lines=q.lines.map(l=>({...l}));
+   $('head').value=S.head;$('extra').value=S.extra;$('rate').value=S.rate;$('vat').checked=S.vat;
+   for(const t of'qhics')$('t-'+t).hidden=t!='q';say('فتحت العرض '+q.code);save();scrollTo(0,0)}
+  render()}
+ if(d.r){if(armed!='r'+d.r)armed='r'+d.r;else{S.hist=S.hist.filter(x=>x.nq!=d.r);armed=''}save(S.sent);render()}
+ if(d.x){S.lines.splice(+d.x,1);save();render()}
+ if(d.e){const o=S[d.e].find(x=>x.code==d.c);
+  if(d.e=='items'){ei=o.code;$('iname').value=o.name;$('iunit').value=o.unit;$('iprice').value=o.price;$('ih').textContent='تعديل '+o.code}
+  else{ec=o.code;$('cname').value=o.name;$('cphone').value=o.phone;$('caddr').value=o.addr;$('ch').textContent='تعديل '+o.code}
+  scrollTo(0,0)}
+ if(d.d){if(armed!=d.c)armed=d.c;else{S[d.d]=S[d.d].filter(x=>x.code!=d.c);armed=''}save();render()}
+});
+$('new').onclick=()=>{
+ if(!S.lines.length)return say('العرض فاضي بالفعل');
+ if($('new').dataset.ok!='1'){$('new').dataset.ok='1';$('new').textContent='اضغط تاني للتأكيد';return}
+ $('new').dataset.ok='';$('new').textContent='ابدأ عرض جديد';
+ newQuote();save();render();say('عرض جديد');
+};
+
+function sheets(){
+ const c=S.custs.find(x=>x.code==S.cust)||{},now=qdate(),t=sum(),PER=18;
+ const pages=Math.ceil(S.lines.length/PER);
+ const notes=['عرض السعر ساري لمدة أسبوع من تاريخه','السعر لا يشمل النقل والتركيب',...S.extra.split('\n').map(x=>x.trim()).filter(Boolean)];
+ return Array.from({length:pages},(_,p)=>{
+  let rows='';
+  for(let k=0;k<PER&&S.lines[p*PER+k];k++){const n=p*PER+k,l=S.lines[n];
+   rows+=`<tr><td>${n+1}</td>`+`<td>${esc(l.code)}</td><td>${esc(l.name)} <small dir="ltr">${esc(l.size)}</small></td><td>${UNIT[l.unit]}</td><td>${money(l.qty)}</td><td>${money(l.price)}</td><td>${money(l.total)}</td></tr>`}
+  const last=p==pages-1;
+  return `<div class="sheet"><div class="band"><b>عرض سعر</b><div><b>${esc(S.shop.name)}</b><br>${esc(S.shop.addr)}<br><span dir="ltr">${esc(S.shop.phone)}</span></div></div>
+<div class="info"><div>كود العرض: <span dir="ltr">${qcode()}</span><br>التاريخ: ${now.toLocaleDateString('en-GB')}<br>الوقت: ${now.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'})}<br>ملاحظات: ${esc(S.head)}</div>
+<div><div class="blue">بيانات العميل</div>كود العميل: ${esc(c.code)}<br>الاسم: ${esc(c.name)}<br>رقم الهاتف: <span dir="ltr">${esc(c.phone)}</span><br>العنوان: ${esc(c.addr)}</div></div>
+<div class="cap">الأصناف</div><table><tr><th>م</th><th>كود الصنف</th><th style="width:38%">اسم الصنف</th><th>الوحدة</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr>${rows}
+${last?(S.vat?`<tr><th colspan="6">الإجمالي قبل الضريبة</th><td>${money(t.s)}</td></tr><tr><th colspan="6">ضريبة القيمة المضافة ${S.rate}%</th><td>${money(t.v)}</td></tr>`:'')+`<tr><th colspan="6" class="blue">الإجمالي (ج.م)</th><th class="blue">${money(t.t)}</th></tr>`:''}</table>
+${last?'<p><b>ملاحظات:</b><br>'+notes.map((n,i)=>(i+1)+'. '+esc(n)).join('<br>')+'</p>':''}<p style="text-align:center">صفحة ${p+1} من ${pages}</p></div>`}).join('');
+}
+let downloads=null;
+const dl=window.claude?claude.use('downloads').then(d=>downloads=d):Promise.resolve();
+async function give(filename,data){
+ await Promise.race([dl,new Promise(r=>setTimeout(r,4000))]);
+ if(!downloads){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return say('تم تنزيل '+filename+' في مجلد التنزيلات')}
+ try{await downloads.save({filename,data});say('تم حفظ '+filename)}catch(e){say('لم يتم الحفظ. حاول مرة أخرى.')}
+}
+function newQuote(){S.nq=S.seq+1;S.lines=[];S.cust=S.head=S.extra='';S.qd=0;$('head').value=$('extra').value=''}
+function record(){
+ const c=S.custs.find(x=>x.code==S.cust),q={nq:S.nq,qd:S.qd,code:qcode(),cust:S.cust,c:{...c},vat:S.vat,rate:S.rate,head:S.head,extra:S.extra,total:sum().t,lines:S.lines.map(l=>({...l}))};
+ S.hist=S.hist.filter(x=>x.nq!=S.nq).concat(q);S.seq=Math.max(S.seq,S.nq);S.sent=true;
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){say('تعذر الحفظ على الجهاز')}
+ render();
+}
+let timer,ver=0,chain=Promise.resolve();
+const btns=on=>{for(const id of['spdf','simg','pdf'])$(id).disabled=!on};
+function schedule(){
+ ver++;ready=null;btns(false);clearTimeout(timer);timer=setTimeout(()=>{const v=ver;chain=chain.then(()=>make(v))},600);
+}
+async function make(v){
+ const c=S.custs.find(x=>x.code==S.cust);
+ if(v!=ver||!c||!S.lines.length)return;
+ if(!S.qd){S.qd=Date.now();render()}
+ try{
+  const box=$('pdfbox');box.innerHTML=sheets();await document.fonts.ready;
+  const cvs=[];
+  for(const el of box.children)cvs.push(await html2canvas(el,{scale:2,backgroundColor:'#fff',windowWidth:900,scrollX:0,scrollY:0}));
+  box.innerHTML='';
+  const pdf=new jspdf.jsPDF('p','mm','a4'),all=document.createElement('canvas');
+  all.width=cvs[0].width;all.height=cvs.reduce((a,x)=>a+x.height,0);
+  const g=all.getContext('2d');let y=0;
+  cvs.forEach((cv,n)=>{
+   g.drawImage(cv,0,y);y+=cv.height;
+   if(n)pdf.addPage();
+   const f=Math.min(210/cv.width,297/cv.height);
+   pdf.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',(210-cv.width*f)/2,0,cv.width*f,cv.height*f);
+  });
+  const img=await new Promise(r=>all.toBlob(r,'image/jpeg',.92));
+  if(v!=ver)return;
+  const name=`عرض سعر - ${c.name.replace(/[\\/:*?"<>|]/g,' ').trim()} - ${qcode()}`;
+  ready={pdf:new File([pdf.output('blob')],name+'.pdf',{type:'application/pdf'}),img:new File([img],name+'.jpg',{type:'image/jpeg'})};
+  btns(true);
+ }catch(e){say('تعذر تجهيز الملف. تأكد من الإنترنت.')}
+}
+function share(kind){
+ if(!ready)return;
+ const file=ready[kind];
+ const no=()=>{say('المشاركة مش متاحة في المكان ده. افتح رابط GitHub في كروم.');give(file.name,file)};
+ record();
+ if(!navigator.canShare||!navigator.canShare({files:[file]}))return no();
+ navigator.share({files:[file]}).catch(e=>{if(e.name!='AbortError')no()});
+}
+$('spdf').onclick=()=>share('pdf');
+$('simg').onclick=()=>share('img');
+$('pdf').onclick=()=>{if(ready){const x=ready.pdf;record();give(x.name,x)}};
+$('addc').onclick=()=>{if($('cform').closest('#t-q'))return $('ch').after($('cform'));ec=null;$('cname').value=$('cphone').value=$('caddr').value='';$('ch').textContent='عميل جديد';$('addc').after($('cform'))};
+$('addi').onclick=()=>{if($('iform').closest('#t-q'))return $('ih').after($('iform'));ei=null;$('iname').value=$('iprice').value='';$('ih').textContent='صنف جديد';$('addi').after($('iform'))};
+$('bk').onclick=()=>give('najjar-backup.json',new Blob([JSON.stringify(S)],{type:'application/json'}));
+$('rs').onchange=async e=>{
+ try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.items)||!Array.isArray(d.custs)||!Array.isArray(d.lines)||!d.shop)throw 0;
+ S=Object.assign(S,d);save();location.reload()}catch(x){say('الملف ده مش نسخة احتياطية صحيحة')}
+};
+S.hist=S.hist||[];S.seq=S.seq??S.nq-1;
+if(S.sent){newQuote();S.sent=false}else S.qd=0;
+document.addEventListener('click',()=>document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',!$('t-'+b.dataset.t).hidden)));
+let hide;new MutationObserver(()=>{clearTimeout(hide);hide=setTimeout(()=>{if($('msg').textContent)$('msg').textContent=''},3500)}).observe($('msg'),{childList:true});
+render();fields();schedule();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
